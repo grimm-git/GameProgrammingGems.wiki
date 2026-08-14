@@ -5,5 +5,5 @@ To just give you an impression what is possible with a CMM2, please have a look 
 
 Modules
 * [Particles and Particles Emitter](https://github.com/grimm-git/GameProgrammingGems/wiki/CLUT#indexed-color-tables-or-clut)
-* Indexed Color Table or CLUT
+* [Indexed Color Table or CLUT](https://github.com/grimm-git/GameProgrammingGems/wiki/CLUT#indexed-color-tables-or-clut)
 
