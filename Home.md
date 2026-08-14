@@ -4,6 +4,6 @@ The Color Maximite 2 or short CMM2 is a fantastic single board computer that all
 To just give you an impression what is possible with a CMM2, please have a look in [my game collection](https://github.com/grimm-git/Boing-n-Pop/wiki) here on github.
 
 Modules
-* Particles and Particles Emitter
+* [Particles and Particles Emitter](https://github.com/grimm-git/GameProgrammingGems/wiki/CLUT#indexed-color-tables-or-clut)
 * Indexed Color Table or CLUT
 
