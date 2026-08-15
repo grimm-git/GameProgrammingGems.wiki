@@ -22,7 +22,24 @@ The result is a starfield effect where pixel are moving from a center to the scr
 
 <img width="320" alt="Starfield animation" src="https://upload.wikimedia.org/wikipedia/commons/e/e4/StarfieldSimulation.gif?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" />
 
+Creating such a particle engine in modern programming languages with objects and dynamic memory management is easy. It is a little more challenging to implement it in Basic, where you don't have this comfort.
+
 ## Objective
-I started with a simple starfield simulation as described above
+I started with a simple starfield simulation as described above but the effects just build with pixels is rather limited. I wanted more.
+  1. Use an image as particle with a reasonable number of shapes
+  2. Run fast
+  3. More than one emitter possible
+  4. Unlimited number of particles (yes, I know .. performance is limited)
+
+The result is the GEM bobemitter.inc and his siblings. But before we come to it, let's talk about the CMM2 and MMBasic.
+
+## CMM2 and Particle Emitter
 
 
+## GEM BOBEmitter
+
+<img width="640" height="400" alt="StarfieldEffect" src="https://github.com/user-attachments/assets/ef80c090-2f1b-4929-8130-1cdaa3f8e601" />
+
+
+
+<img width="640" height="400" alt="SmokeEffect" src="https://github.com/user-attachments/assets/eb101e85-a361-44ff-89b2-193e728b27b5" />
