@@ -9,7 +9,7 @@ A particle engine consists out of two components: The Emitter and the Particle.
 
 The **Particle** is the basic element. It has certain properties like a position, a life time, a color and maybe more. It will be moved over the screen according to movement rules and may change its visual depending on the life time or other properties. The particle will be removed from screen, when its life time expires.
 
-The **Emitter** is responsible to create particles, move them and destroy them at the end of their life time. To do this, the emitter keeps track of all its particles in a list which is worked though and upodated in a regular time interval.
+The **Emitter** is responsible to create particles, move them and destroy them at the end of their life time. To do this, the emitter keeps track of all its particles in a list which is worked though and upodated on a regular basis.
 
 ### A Simple Example: Starfield.
 The Particle is just a pixel with X and Y property for position, dX and dY property for movement and live for life time.
