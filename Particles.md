@@ -40,6 +40,4 @@ The result is the GEM bobemitter.inc and his siblings. But before we come to it,
 
 <img width="640" height="400" alt="StarfieldEffect" src="https://github.com/user-attachments/assets/ef80c090-2f1b-4929-8130-1cdaa3f8e601" />
 
-
-
-<img width="640" height="400" alt="SmokeEffect" src="https://github.com/user-attachments/assets/eb101e85-a361-44ff-89b2-193e728b27b5" />
+<img width="640" height="400" alt="SmokeEffect2_animated" src="https://github.com/user-attachments/assets/fa4ba3ab-46a0-436e-8110-821b8bc90fe3" />
