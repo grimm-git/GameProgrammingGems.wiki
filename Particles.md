@@ -92,7 +92,7 @@ So, from my point of view the buffered BLIT is the best method for a particle em
 ## GEM BOBEmitter
 Below you will find the outputs of the example programs showing the particle emitters in action.
 
-API of BOB Emitter
+How to use it: [API of BOB Emitter](https://github.com/grimm-git/GameProgrammingGems/wiki/Particles-%E2%80%90-API)
 
 Output of the example code BOBEmitter.bas
 
