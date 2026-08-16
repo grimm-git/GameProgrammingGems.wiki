@@ -81,9 +81,19 @@ But hey, what do I know. If you think you can handle this problem with sprites i
 ### Performance
 Now let's compare the performance of the three methds. The conditions are always the same: resolution 640x400, 64 BOBs, 16 BOB images, the code is optimized for each color mode and the 12 bit color mode uses real transparency, if available.
 
+<img width="860" height="281" alt="PerformanceTable" src="https://github.com/user-attachments/assets/fdd3332d-83a7-42b7-8711-217b7070993d" />
 
+Buffered BLIT and SPRITES reach the same performance. This is expected after what we have learned about the relation between **BLIT read/write** and **SPRITE**. The performance drop in color mode 12 is caused by the transparency, which must be calculated and set.
+
+A fun fact: Drawing pixels instead of blitting images is not faster. That shows how good the BLIT command really is. :-)
+
+So, from my point of view the buffered BLIT is the best method for a particle emitter with images. Unless someone takes the SPRITE challenge and breaks all records.
 
 ## GEM BOBEmitter
+Below you will find the outputs of the example programs showing the particle emitters in action.
+
+API of BOB Emitter
+
 Output of the example code BOBEmitter.bas
 
 <img width="640" height="400" alt="StarfieldEffect" src="https://github.com/user-attachments/assets/ef80c090-2f1b-4929-8130-1cdaa3f8e601" />
