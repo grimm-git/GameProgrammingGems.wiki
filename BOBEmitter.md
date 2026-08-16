@@ -1,6 +1,6 @@
 # Particles and Particle Emitter
 ## Introduction
-Particle Engines are facinating. It is a quite simple concept with enormous potential and power. It enables you to simulated fluids and gases, can break solid objects apart or create realistic views of an explosion. The posibilities are endless and todays computer graphics cannot work without them.
+Particle Engines are facinating. It is a quite simple concept with enormous potential and power. It enables you to simulate fluids and gases, can break up solid objects or create realistic views of explosions. The posibilities are endless and todays computer graphics cannot work without them.
 
 This is a good reason to experiment with particle emitters on the CMM2.
 
@@ -9,14 +9,14 @@ A particle engine consists out of two components: The Emitter and the Particle.
 
 The **Particle** is the basic element. It has certain properties like a position, a life time, a color and maybe more. It will be moved over the screen according to movement rules and may change its visual depending on the life time or other properties. The particle will be removed from screen, when its life time expires.
 
-The **Emitter** is responsible to create particles, move and destroy them at the end of their life time. To do this, the emitter keeps track of all its particles in a list which is worked through and updated on a regular basis.
+The **Emitter** is responsible for creating particles, move and destroy them at the end of their life time. To do this, the emitter keeps track of all its particles in a list which is worked through and updated on a regular basis.
 
 ### A Simple Example: Starfield.
 The Particle is just a pixel with X and Y property for position, dX and dY property for movement and live for life time.
 
 The Emitter creates a new particle at it's position and adds it to the list. It updates the position of each particle by X=X+dX and Y=Y+dY and draws the pixel on the screen as long as life > 0.
 
-As soon as a particle reaches its end of life a new particle is created to replace it.
+As soon as a particle reaches its end of life it will be removed and a new particle will be created to replace it.
 
 The result is a starfield effect where pixels are moving from a center to the screen edges. To emphasize the 3D Effekt, the Pixels are scaled in size the older they get.
 
@@ -27,7 +27,7 @@ Creating such a particle engine in modern programming languages with objects and
 ## Objective
 I started with a simple starfield simulation as described above but the effects based just on pixels are rather limited. I wanted more.
   1. An image as particle with a reasonable number of shapes
-  2. Run fast
+  2. High performance
   3. More than one emitter possible
   4. Unlimited number of particles (yes, I know .. performance is limited)
 
@@ -39,7 +39,7 @@ The CMMS supports different APIs which can be used for a particle engine:
   2. **BLIT read** and **BLIT write**, which stores images in special buffers and
   3. **SPRITE**, the API to handle game objects
 
-I will use BOB (Blitter OBject) for particles in this article to make clear that we use images here and not pixels or other graphical elements and to have a clear differentiation from Sprites.
+I will use BOB (Blitter OBject) for particles in this article to make clear that we use images and not pixels or other graphical elements and to have a clear differentiation from Sprites.
 
 I didn't know which method would be the most flexible and fastest, so I created a particle engine for each of them
   1. bobemitter.inc with the example SmokeEffectDirect.bas,
