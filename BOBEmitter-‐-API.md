@@ -28,7 +28,7 @@ This method frees the image buffers of an emitter, which can then be used again 
 
 A buffer management for BOBs have not been implemented yet. Therefore, the number of BOBs will not change
 
-**Emitter.setBOB(eh%,px%,py%,bobw%,bobh%,p%)++
+**Emitter.setBOB(eh%,px%,py%,bobw%,bobh%,p%)**
 
     Param:  eh%       = emitter handle
             px,py     = position of the BOB image on image page
@@ -70,26 +70,43 @@ Three callbacks are supported so far:
   - CB_DONE(flag)   - called after all BOBs died or emitter reached target pos. flag = 0 - all BOBs died, flag = 1 - emiter reached target
 
 ## Emitter.setInterval(eh%, arg!)
-    Param:  eh% = emitter handle
+    Param:  eh  = emitter handle
+            arg = interval for new BOBs (particles) in milliseconds
     Return: None
 
 ## Emitter.on(eh%)
-    Param:  eh% = emitter handle
+    Param:  eh = emitter handle
     Return: None
+
+Sets an emitter in active mode. It will immideately start spawning BOBs
 
 ## Emitter.off(eh%)
-    Param:  eh% = emitter handle
+    Param:  eh = emitter handle
     Return: None
+
+Switches an emitter off. All associated BOBs will disapear instantly from the screen.
 
 ## Emitter.respawn(eh%, flag%)
-    Param:  eh% = emitter handle
+    Param:  eh   = emitter handle
+            flag = indicates if expired BOBs should respawn automatically
     Return: None
+
+This method sets a flag that tells the emitter if or if not expired BOBs should be replaced with new ones.
+
+This is also a proper method to let an emitter smothly die. Switch of respawning and wait until all BOBs have died. Then switch the Emitter off in the CB_DONE callback.
 
 ## Emitter.update(eh%)
-    Param:  eh% = emitter handle
+    Param:  eh = emitter handle
     Return: None
+
+This method updates the emitter and all associated BOBs for the next drawing cycle.
+
+This method must be regularly called in the game loop
 
 ## Emitter.draw(eh%)
-    Param:  eh% = emitter handle
+    Param:  eh = emitter handle
     Return: None
 
+This methid draws an emitter and all associated BOBs on the active write page
+
+This method must be regularly called in the game loop
