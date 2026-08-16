@@ -31,13 +31,63 @@ I started with a simple starfield simulation as described above but the effects 
   3. More than one emitter possible
   4. Unlimited number of particles (yes, I know .. performance is limited)
 
-The result is the GEM bobemitter.inc and his siblings. But before we come to it, let's talk about the CMM2 and MMBasic.
+The result is the GEM bobemitter.inc and its siblings. But before we come to it, let's talk about the CMM2 and MMBasic.
 
 ## CMM2 and Particle Emitter
+The CMMS supports different APIs which can be used for a particle engine:
+  1. **BLIT**, which is a highly optimized memory copy function,
+  2. **BLIT read** and **BLIT write"", which stores images in special buffers and
+  3. **SPRITE**, the API to handle game objects
+
+For a clear language I will use BOB (Blitter OBject) for particles in this article to make clear that we use images here and not pixels or other graphical elements and to have a clear differentiation from Sprites.
+
+I didn't know which method would be the most flexible and fastest, so I created a particle engine for each of them
+  1. bobemitter.inc with the example SmokeEffectDirect.bas,
+  2. bobemitter_buffered.inc with the example SmokeEffectBuffered.bas and
+  3. bobemitter_sprites.inc with the example SmokeEffectSprites.bas
+
+### The direct method with BLIT
+For this method the BOB images will be loaded into a free video buffer and copied from there on the screen. Due to the big video memory of the CMM2, there is almost no limit in number of BOB images. For example: If your BOB is 16x16 pixels in size, you could store 1000 of them on a 640x400 video page.
+
+This method is very fast bus has two drawbacks:
+  1. The position of your BOB image has to calculate each time before drawing and
+  2. it does not support transparency.
+
+The second point can be overcome by clever image design, which is used in the example code.
+
+### The buffered method with BLIT read/write
+For this method the BOB images will also be loaded into a free video buffer but then each image is copied into a special buffer with **BLIT read**. From here the images will be written to the screen with **BLIT write**. Becasue CMM2 has only 64 of these buffers, the number of BOB images, that can be handled at the same time, is limited to 64
+
+This method is even faster because the image positions do not have to be calculated each time. A reference to the buffer will do the trick.
+And, real transparency is supported, at least for the 12 bit color modes with **SPRITE transparency**. We will see in a moment why this works.
+
+### The method using sprites
+This method can copy the sprite image from a video buffer like the others with **SPRITE read** or the sprite images could be loaded from disk with **SPRITE load**. The sprites will be written to the screen with **SPRITE write**. The CMM2 supports 64 sprites to the number of BOB images at the same time are limited to 64, as with the BLIT read/write.
+
+Sprites will be addressed with sprite numbers, so they don't need address calculations, and they support real transparency with **SPRITE transparency**. Unfortunately, this works only in the 12 bit color modes.
+
+Behind the scenes, **SPRITE** uses the same image buffers as **BLIT read/write**. In fact, **BLIT read/write** is the foundatrion layer of **SPRITE**. That is also the reason why **SPRITE transparency** works on a **BLIT read buffer** even though the sprite was never created.
+
+If you read the full sprite API, you might find functions like **SPRITE show** and **SPRITE hide**, which take also care about restoring the background of a sprite. This sounds really clever. It should be faster because only small portions of the background must be restored and maybe clearing the screen can be skipped, too?
+
+Unfortunately, there is a flaw in this concept of restoring the background automatically. The background is read at the time the sprite is drawn. If another sprite is drawn later and partially overlap the already drawn sprite, the old sprite is part of the background of the new one. What would happen, if we remove sprites again?
+
+After removing the first sprite the blank background would be restored. So far so good. Now we remove the second one and suddely the first sprite is partly back on screen because it was saved as background when the second sprite was drawn and it is now restored.
+
+Particle emitters use a lot of overlapping images to create the desired effect. Drawing images with **SPRITE show/hide** would create a lot of artifacts that destroys the effect. Maybe there is a way of controlling the showing and hiding sequence to avoid artifacts, but I haven't found an efficient method.
+
+But hey, what do I know. If you think you can handle this problem with sprites in an efficient way, please let me know. Create an example based on my SmokeEffectSprites.bas and see if it can compete. 
+
+### Performance
+Now let's compare the performance of the three methds. The conditions are always the same: resolution 640x400, 64 BOBs, 16 BOB images, the code is optimized for each color mode and the 12 bit color mode uses real transparency, if available.
+
 
 
 ## GEM BOBEmitter
+Output of the example code BOBEmitter.bas
 
 <img width="640" height="400" alt="StarfieldEffect" src="https://github.com/user-attachments/assets/ef80c090-2f1b-4929-8130-1cdaa3f8e601" />
+
+Output of the examples SmokeEffect<>.bas
 
 <img width="640" height="400" alt="SmokeEffect2_animated" src="https://github.com/user-attachments/assets/fa4ba3ab-46a0-436e-8110-821b8bc90fe3" />
