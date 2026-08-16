@@ -70,6 +70,7 @@ Three callbacks are supported so far:
   - CB_DONE(flag)   - called after all BOBs died or emitter reached target pos. flag = 0 - all BOBs died, flag = 1 - emiter reached target
 
 **Emitter.setInterval(eh%, arg!)**
+
     Param:  eh  = emitter handle
             arg = interval for new BOBs (particles) in milliseconds
     Return: None
@@ -79,18 +80,21 @@ This method defines how fast new particles should be created. If set to zero, th
 This this parameter is set to a number, new particles will be created every x milliseconds, so you get a constant stream of new particles.
 
 **Emitter.on(eh%)**
+
     Param:  eh = emitter handle
     Return: None
 
 Sets an emitter in active mode. It will immideately start spawning BOBs
 
 **Emitter.off(eh%)**
+
     Param:  eh = emitter handle
     Return: None
 
 Switches an emitter off. All associated BOBs will disapear instantly from the screen.
 
 **Emitter.respawn(eh%, flag%)**
+
     Param:  eh   = emitter handle
             flag = indicates if expired BOBs should respawn automatically
     Return: None
@@ -100,6 +104,7 @@ This method sets a flag that tells the emitter if or if not expired BOBs should 
 This is also a proper method to let an emitter smothly die. Switch of respawning and wait until all BOBs have died. Then switch the Emitter off in the CB_DONE callback.
 
 **Emitter.update(eh%)**
+
     Param:  eh = emitter handle
     Return: None
 
@@ -108,6 +113,7 @@ This method updates the emitter and all associated BOBs for the next drawing cyc
 This method must be regularly called in the game loop
 
 **Emitter.draw(eh%)**
+
     Param:  eh = emitter handle
     Return: None
 
