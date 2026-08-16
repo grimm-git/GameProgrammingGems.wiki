@@ -21,7 +21,7 @@ The number of BOBs can be changes in the source by modifing the constant CONST M
 
 **Emitter.free(eh%)**
 
-    Param:  eh% = emitter handle
+    Param:  eh  = emitter handle
     Return: None
 
 This method frees the image buffers of an emitter, which can then be used again in this or other emitters.
@@ -30,7 +30,7 @@ A buffer management for BOBs have not been implemented yet. Therefore, the numbe
 
 **Emitter.setBOB(eh%,px%,py%,bobw%,bobh%,p%)**
 
-    Param:  eh%       = emitter handle
+    Param:  eh        = emitter handle
             px,py     = position of the BOB image on image page
             bobw,bobh = width and height of the BOB image
             p         = video page where the BOB images are stored
@@ -40,7 +40,7 @@ This method defines the BOB image in width and height and where it is located on
 
 **Emitter.setPos(eh%, X!, Y!)**
 
-    Param:  eh%   = emitter handle
+    Param:  eh    = emitter handle
             x, y = new position of the emitter
     Return: None
 
@@ -48,7 +48,7 @@ This method moves the emitter to a new location. New BOBs will spawn from this p
 
 **Emitter.setTarget(eh%, X!, Y!, steps%)**
 
-    Param:  eh%   = emitter handle
+    Param:  eh    = emitter handle
             x, y  = position where the emitter should move to
             steps = number of cycles the target position will be reached
     Return: None
@@ -57,7 +57,7 @@ This method sets the target position of the emitter. The emitter will slowly mov
 
 **Emitter.setCallback(eh%, type%, cb$)**
 
-    Param:  eh%  = emitter handle
+    Param:  eh   = emitter handle
             type = callback type, can be CB_NEW, CB_UPDATE or CB_DONE
             cb   = callback function/sub name
     Return: None
@@ -69,24 +69,28 @@ Three callbacks are supported so far:
   - CB_UPDATE(idx) - called after BOB update, the new position and the life property are handled by BOBEmitter. All other behavioral changes can be done in this callback. Please keep in mind that this callback is called at every update for every BOB, so the performance impact is huge. idx = index to address the BOB
   - CB_DONE(flag)   - called after all BOBs died or emitter reached target pos. flag = 0 - all BOBs died, flag = 1 - emiter reached target
 
-## Emitter.setInterval(eh%, arg!)
+**Emitter.setInterval(eh%, arg!)**
     Param:  eh  = emitter handle
             arg = interval for new BOBs (particles) in milliseconds
     Return: None
 
-## Emitter.on(eh%)
+This method defines how fast new particles should be created. If set to zero, the emitter will create a new BOB for any free slot in his BOB list immideately. They all apear at once.
+
+This this parameter is set to a number, new particles will be created every x milliseconds, so you get a constant stream of new particles.
+
+**Emitter.on(eh%)**
     Param:  eh = emitter handle
     Return: None
 
 Sets an emitter in active mode. It will immideately start spawning BOBs
 
-## Emitter.off(eh%)
+**Emitter.off(eh%)**
     Param:  eh = emitter handle
     Return: None
 
 Switches an emitter off. All associated BOBs will disapear instantly from the screen.
 
-## Emitter.respawn(eh%, flag%)
+**Emitter.respawn(eh%, flag%)**
     Param:  eh   = emitter handle
             flag = indicates if expired BOBs should respawn automatically
     Return: None
@@ -95,7 +99,7 @@ This method sets a flag that tells the emitter if or if not expired BOBs should 
 
 This is also a proper method to let an emitter smothly die. Switch of respawning and wait until all BOBs have died. Then switch the Emitter off in the CB_DONE callback.
 
-## Emitter.update(eh%)
+**Emitter.update(eh%)**
     Param:  eh = emitter handle
     Return: None
 
@@ -103,7 +107,7 @@ This method updates the emitter and all associated BOBs for the next drawing cyc
 
 This method must be regularly called in the game loop
 
-## Emitter.draw(eh%)
+**Emitter.draw(eh%)**
     Param:  eh = emitter handle
     Return: None
 
