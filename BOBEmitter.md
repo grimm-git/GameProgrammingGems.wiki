@@ -18,15 +18,15 @@ The Emitter creates a new particle at it's position and adds it to the list. It 
 
 As soon as a particle reaches its end of life a new particle is created to replace it.
 
-The result is a starfield effect where pixels are moving from a center to the screen edges. To emphasize the 3D Effekt, the Pixels could be scaled the Olper they get.
+The result is a starfield effect where pixels are moving from a center to the screen edges. To emphasize the 3D Effekt, the Pixels are scaled in size the older they get.
 
 <img width="320" alt="Starfield animation" src="https://upload.wikimedia.org/wikipedia/commons/e/e4/StarfieldSimulation.gif?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" />
 
 Creating such a particle engine in modern programming languages with objects and dynamic memory management is easy. It is a little more challenging to implement it in Basic, where you don't have this comfort.
 
 ## Objective
-I started with a simple starfield simulation as described above but the effects just build with pixels is rather limited. I wanted more.
-  1. Use an image as particle with a reasonable number of shapes
+I started with a simple starfield simulation as described above but the effects based just on pixels are rather limited. I wanted more.
+  1. An image as particle with a reasonable number of shapes
   2. Run fast
   3. More than one emitter possible
   4. Unlimited number of particles (yes, I know .. performance is limited)
@@ -39,7 +39,7 @@ The CMMS supports different APIs which can be used for a particle engine:
   2. **BLIT read** and **BLIT write**, which stores images in special buffers and
   3. **SPRITE**, the API to handle game objects
 
-For a clear language I will use BOB (Blitter OBject) for particles in this article to make clear that we use images here and not pixels or other graphical elements and to have a clear differentiation from Sprites.
+I will use BOB (Blitter OBject) for particles in this article to make clear that we use images here and not pixels or other graphical elements and to have a clear differentiation from Sprites.
 
 I didn't know which method would be the most flexible and fastest, so I created a particle engine for each of them
   1. bobemitter.inc with the example SmokeEffectDirect.bas,
