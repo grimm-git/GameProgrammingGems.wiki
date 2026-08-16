@@ -18,7 +18,7 @@ The Emitter creates a new particle at it's position and adds it to the list. It 
 
 As soon as a particle reaches its end of life a new particle is created to replace it.
 
-The result is a starfield effect where pixel are moving from a center to the screen edges while the pixel size scaled with the age of the particle.
+The result is a starfield effect where pixels are moving from a center to the screen edges. To emphasize the 3D Effekt, the Pixels could be scaled the Olper they get.
 
 <img width="320" alt="Starfield animation" src="https://upload.wikimedia.org/wikipedia/commons/e/e4/StarfieldSimulation.gif?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" />
 
