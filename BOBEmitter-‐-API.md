@@ -1,5 +1,3 @@
-# BOB Emitter API
-
 **Emitter.init()**
 
     Param:  None
