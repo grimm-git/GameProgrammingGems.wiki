@@ -36,7 +36,7 @@ The result is the GEM bobemitter.inc and its siblings. But before we come to it,
 ## CMM2 and Particle Emitter
 The CMMS supports different APIs which can be used for a particle engine:
   1. **BLIT**, which is a highly optimized memory copy function,
-  2. **BLIT read** and **BLIT write"", which stores images in special buffers and
+  2. **BLIT read** and **BLIT write**, which stores images in special buffers and
   3. **SPRITE**, the API to handle game objects
 
 For a clear language I will use BOB (Blitter OBject) for particles in this article to make clear that we use images here and not pixels or other graphical elements and to have a clear differentiation from Sprites.
