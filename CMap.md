@@ -32,7 +32,7 @@ Secondly, MMBasic still allows you to set any color with the **RGB(R,G,B)** comm
 
 From the CLUT?
 
-No, the CLUT can't be read back. So, RGB() uses the default CLUT from the firmware. That is important to understand, if you use a custom color map and RGB() for color selection. To avoid any conflicts, we can use the command map() which takes the CLUT register to set the color.
+No, the CLUT can't be read back. So, RGB() uses the default CLUT from the firmware. That is important to understand, if you use a custom color map and RGB() for color selection. To avoid any conflicts, we can use the command map() which takes a register number to set the color.
 
 ## GEM cmap.inc
 The source "cmap.inc" in this Gem compensates for the missing read capability by storing the color map before writing it to the video hardware. The CLUT still can't be read back, but we always know which color code has been set to which CLUT register. Unfortunately, this cannot compensate for the RGB() behavior which still uses the default firmware color table to find the "best" color.
@@ -41,7 +41,7 @@ This shows a custom color table. Please notice that not all of the 256 color reg
 
 <img width="800" height="314" alt="custom_clut" src="https://github.com/user-attachments/assets/45b5572e-d753-47f1-be5c-40cdf55dd1ba" />
 
-The following picture shows an example of how the color table is addressed by an image. Each pixel represents a CLUT register shown as 2-digit hexadecimal number. The small image above shows the real helicopter image.
+The following picture shows an example of how the color table is addressed by an image. Each pixel represents a CLUT register shown as two-digit hexadecimal number. The small image above shows the real helicopter image.
 
 <img width="800" height="258" alt="Helicopter in CLUT view" src="https://github.com/user-attachments/assets/615ffc0c-0761-4a83-b0bb-f02d871ecf74" />
 
