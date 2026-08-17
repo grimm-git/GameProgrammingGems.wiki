@@ -10,9 +10,9 @@ This method initializes the class and all internal variables. It must be called 
     Param : None
     Return: None
 
-This method loads the colormap into the video hardware.
+This method loads the colormap into the video hardware. It is the commit. setColor and setRGB only change the class's internal copy; nothing reaches the screen until you call set(). Batch your register writes and call set() once.
 
-This process is bound to the beam and waits for the next return beam. So be careful where you call it because it can cost you a complete frame.
+set() and reset() wait for the return beam, so they can cost you a full frame. So be careful where you call them.
 
 **cmap.reset()**
 
@@ -62,4 +62,4 @@ This method creates a color from the given R, G and B components and sets it int
     Param : None
     Return: Color mode as number of color bits used: 8, 12, 16, 32
 
-This method returns the color bits used in the current video mode. The command **mode** influences this method so it must be called after setting the video mode for proper results.
+This method must be called after MODE, since the video mode is what determines the answer.
