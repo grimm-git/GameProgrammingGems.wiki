@@ -3,7 +3,7 @@
     Param : None
     Return: None
 
-This method initialized the class and all internal variables. It must be called before CMap is used.
+This method initializes the class and all internal variables. It must be called before CMap is used.
 
 **cmap.set()**
 
@@ -12,21 +12,21 @@ This method initialized the class and all internal variables. It must be called 
 
 This method loads the colormap into the video hardware.
 
-This process is bound to the beam and waits for the next return beam. So be carefull where you call it because it can cost you a complete frame.
+This process is bound to the beam and waits for the next return beam. So be careful where you call it because it can cost you a complete frame.
 
 **cmap.reset()**
 
     Param : None
     Return: None
 
-This method resets the CLUT to firmware settings. In this class and in the video hardware, therefore it has the same time implications as cmap.set()
+This method resets the CLUT to the firmware settings, in this class as well as in the video hardware. Therefore it has the same timing implications as cmap.set().
 
 **cmap.load(name$)**
 
     Param : name = Name of the color map
     Return: None
 
-This method loads the color map. Up to now only the GIMP palette format is supported, which is a simple text format with one color each line.
+This method loads the color map. Up to now only the GIMP palette format is supported, which is a simple text format with one color per line.
 
       0   0   0	#0
     255   0   0	#1
@@ -39,7 +39,7 @@ This method loads the color map. Up to now only the GIMP palette format is suppo
     Param : reg = color register (0..255)
     Return: color value
 
-This method returns the contents of a certain CLUT register. Of course it reads this value from an internal array and not from the video hardware.
+This method returns the contents of a certain CLUT register. Of course, it reads this value from an internal array and not from the video hardware.
 
 **cmap.setColor(reg%,color%)**
 
@@ -47,20 +47,19 @@ This method returns the contents of a certain CLUT register. Of course it reads 
             color = color value as RGB() returns it
     Return: None
 
-This method sets a new color into a CLUT register. The new color become active after cmap.set() or map.set() has been called.
+This method sets a new color into a CLUT register. The new color becomes active after cmap.set() or map.set() has been called.
 
 **cmap.setRGB(reg%,R%,G%,B%)**
 
-    Param : reg = color register (0..255)
+    Param : reg   = color register (0..255)
             R,G,B = color channels of an RGB() color
     Return: None
 
-This method creates a color from the given R, G and B components and sets into a CLUT register. The new color become active after cmap.set() or map.set() has been called.
+This method creates a color from the given R, G and B components and sets it into a CLUT register. The new color becomes active after cmap.set() or map.set() has been called.
 
 **cmap.getCMode() as Integer**
 
     Param : None
-    Return: Color mode as number of color bits used: 8, 12,16,32
+    Return: Color mode as number of color bits used: 8, 12, 16, 32
 
 This method returns the color bits used in the current video mode. The command **mode** influences this method so it must be called after setting the video mode for proper results.
-
