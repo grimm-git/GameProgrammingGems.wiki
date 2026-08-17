@@ -47,7 +47,7 @@ This method returns the contents of a certain CLUT register. Of course it reads 
             color = color value as RGB() returns it
     Return: None
 
-This method set a new color into a CLUT register. The new color become active after cmap.set() or map.set() has been called.
+This method sets a new color into a CLUT register. The new color become active after cmap.set() or map.set() has been called.
 
 **cmap.setRGB(reg%,R%,G%,B%)**
 
